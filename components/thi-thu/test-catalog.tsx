@@ -1,5 +1,6 @@
 import { Clock, Users, BookOpen, Headphones, PenTool, Play } from "lucide-react"
 import { getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
@@ -234,9 +235,11 @@ export async function TestCatalog() {
                   <Users className="w-4 h-4" />
                   {t("attempts", { n: test.participants })}
                 </span>
-                <Button size="sm" className="gap-1.5">
-                  <Play className="w-4 h-4" />
-                  {t("start")}
+                <Button size="sm" className="gap-1.5" asChild>
+                  <Link href={`/thi-thu/${test.id}`}>
+                    <Play className="w-4 h-4" />
+                    {t("start")}
+                  </Link>
                 </Button>
               </div>
             </div>
