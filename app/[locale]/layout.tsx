@@ -29,8 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t('description'),
     keywords: t.raw('keywords') as string[],
     icons: {
-      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-      apple: '/apple-icon.png',
+      icon: [
+        { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        { url: '/acuprime-tab-icon.svg', type: 'image/svg+xml' },
+        { url: '/acuprime.png', type: 'image/png', sizes: 'any' },
+      ],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+      shortcut: '/favicon-32x32.png',
     },
     openGraph: {
       title: t('ogTitle'),
