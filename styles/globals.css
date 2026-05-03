@@ -561,8 +561,8 @@
     box-shadow: none;
   }
 
+  /* Không set position — header dùng fixed/sticky qua Tailwind (.fixed /.sticky). */
   .marketing-header-surface {
-    position: relative;
     background-image: none;
     background-color: transparent;
   }

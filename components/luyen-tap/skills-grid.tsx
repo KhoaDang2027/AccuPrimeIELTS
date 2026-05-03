@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { Headphones, BookOpen, PenTool, Mic, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -114,9 +115,11 @@ export function SkillsGrid() {
                 </div>
               </div>
 
-              <Button className="w-full group/btn">
-                {t("practiceNow")}
-                <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+              <Button className="w-full group/btn" asChild>
+                <Link href={`/luyen-tap?skill=${skill.id}#practice-exercises`}>
+                  {t("practiceNow")}
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
               </Button>
             </div>
           ))}

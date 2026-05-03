@@ -566,6 +566,10 @@
   "PracticeExercises": {
     "heading": "Bài tập nổi bật",
     "subheading": "Được đề xuất dựa trên mục tiêu của bạn",
+    "filterNavLabel": "Lọc theo kỹ năng",
+    "doExercise": "Làm thi thử",
+    "filteredEmpty": "Không có bài trong bộ lọc này.",
+    "seeMockTests": "Đến kho đề thi thử",
     "filter": "Lọc bài tập",
     "type_all": "Tất cả",
     "new": "Mới",

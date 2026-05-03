@@ -566,6 +566,10 @@
   "PracticeExercises": {
     "heading": "Featured exercises",
     "subheading": "Suggested based on your goals",
+    "filterNavLabel": "Filter by skill",
+    "doExercise": "Try mock tests",
+    "filteredEmpty": "No drills match this filter.",
+    "seeMockTests": "Browse mock tests",
     "filter": "Filter exercises",
     "type_all": "All",
     "new": "New",

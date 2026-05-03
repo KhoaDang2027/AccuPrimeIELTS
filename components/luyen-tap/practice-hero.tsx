@@ -1,14 +1,35 @@
 import { Sparkles, BookOpen, Headphones, PenTool, Mic } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
 export async function PracticeHero() {
   const t = await getTranslations("PracticeHero");
 
   const skills = [
-    { icon: Headphones, name: t("skillListening"), color: "text-blue-500" },
-    { icon: BookOpen, name: t("skillReading"), color: "text-green-500" },
-    { icon: PenTool, name: t("skillWriting"), color: "text-orange-500" },
-    { icon: Mic, name: t("skillSpeaking"), color: "text-pink-500" },
+    {
+      id: "listening" as const,
+      icon: Headphones,
+      name: t("skillListening"),
+      color: "text-blue-500",
+    },
+    {
+      id: "reading" as const,
+      icon: BookOpen,
+      name: t("skillReading"),
+      color: "text-green-500",
+    },
+    {
+      id: "writing" as const,
+      icon: PenTool,
+      name: t("skillWriting"),
+      color: "text-orange-500",
+    },
+    {
+      id: "speaking" as const,
+      icon: Mic,
+      name: t("skillSpeaking"),
+      color: "text-pink-500",
+    },
   ];
 
   return (
@@ -32,9 +53,10 @@ export async function PracticeHero() {
           <div className="rounded-2xl border border-white/20 bg-[#1a1140]/68 p-5 shadow-2xl shadow-primary/20 backdrop-blur-md">
             <div className="grid grid-cols-2 gap-3">
               {skills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="rounded-xl border border-white/12 bg-white/6 p-4 text-center"
+                <Link
+                  key={skill.id}
+                  href={`/luyen-tap?skill=${skill.id}#practice-exercises`}
+                  className="rounded-xl border border-white/12 bg-white/6 p-4 text-center transition-colors hover:bg-white/10 hover:border-white/20"
                 >
                   <skill.icon
                     className={`mx-auto mb-2 h-6 w-6 ${skill.color}`}
@@ -42,7 +64,7 @@ export async function PracticeHero() {
                   <span className="text-sm font-medium text-[#d6c9f5]">
                     {skill.name}
                   </span>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

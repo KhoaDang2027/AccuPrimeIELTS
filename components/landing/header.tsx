@@ -37,7 +37,8 @@ export function Header() {
   );
 
   return (
-    <header className="marketing-header-surface sticky top-0 z-50">
+    <>
+    <header className="marketing-header-surface fixed inset-x-0 top-0 z-50 isolate">
       <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-0">
         <div className="my-1 flex h-14 items-center justify-between gap-4 rounded-2xl border border-[#dba9ff2e] bg-linear-to-br from-white/[0.1] via-[#2a2260]/42 to-[#1a1442]/36 px-3 backdrop-blur-2xl shadow-[0_8px_32px_rgba(86,60,180,0.22),inset_0_1px_0_rgba(255,255,255,0.08)] sm:h-16 sm:px-4">
           <div className="flex items-center gap-3">
@@ -177,5 +178,8 @@ export function Header() {
         )}
       </div>
     </header>
+    {/* Chiều cao tương ứng py-4 + bar h-14 sm:h-16 + my-1 — để nội dung không chồng lên header fixed */}
+    <div className="h-[96px] shrink-0 sm:h-[104px]" aria-hidden />
+    </>
   );
 }
