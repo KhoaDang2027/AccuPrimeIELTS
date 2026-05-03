@@ -15,7 +15,7 @@ export async function AIPracticeSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-primary/5">
+    <section className="marketing-section relative overflow-hidden py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary border-primary/20 hover:bg-primary/10">

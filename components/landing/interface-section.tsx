@@ -29,7 +29,7 @@ export async function InterfaceSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-background">
+    <section className="marketing-section relative overflow-hidden py-18 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -38,17 +38,17 @@ export async function InterfaceSection() {
               {t("badge")}
             </Badge>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>
 
-            <p className="text-muted-foreground text-lg mb-8 text-pretty">{t("subtitle")}</p>
+            <p className="text-muted-foreground text-base sm:text-lg mb-8 text-pretty">{t("subtitle")}</p>
 
             <div className="space-y-4">
               {features.map((feature, index) => (
                 <div
                   key={index}
-                  className="flex items-start gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors"
+                  className="flex items-start gap-4 rounded-2xl border border-white/70 bg-card/90 p-4 shadow-sm shadow-primary/10 backdrop-blur-sm transition-colors hover:border-primary/30 dark:border-white/10"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                     <feature.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
@@ -61,7 +61,7 @@ export async function InterfaceSection() {
           </div>
 
           <div className="relative">
-            <div className="bg-card rounded-2xl shadow-xl border border-border overflow-hidden">
+            <div className="bg-card/90 rounded-2xl shadow-xl border border-white/70 overflow-hidden backdrop-blur-sm dark:border-white/10">
               <div className="bg-primary px-4 py-3 flex items-center justify-between">
                 <span className="text-primary-foreground font-medium text-sm">{t("readingBar")}</span>
                 <div className="flex items-center gap-4 text-primary-foreground/80 text-sm">

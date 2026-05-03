@@ -35,8 +35,8 @@ export function QACategories() {
   }
 
   return (
-    <section className="py-8 border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="marketing-section border-b border-[#dba9ff24] py-10 sm:py-12">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
         <h2 className="text-lg font-semibold text-foreground mb-4">{t("heading")}</h2>
         <div className="flex flex-wrap gap-3">
           {categories.map((category) => (
@@ -46,8 +46,8 @@ export function QACategories() {
               className={cn(
                 "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all",
                 selectedCategory === category.id
-                  ? "bg-primary text-primary-foreground shadow-md"
-                  : `${category.color} hover:shadow-sm border border-transparent hover:border-border`
+                  ? "marketing-cta text-white shadow-md"
+                  : `border border-white/12 bg-white/6 text-[#d6c9f5] hover:border-[#dba9ff3a] hover:text-white`
               )}
             >
               <category.icon className="w-4 h-4" />

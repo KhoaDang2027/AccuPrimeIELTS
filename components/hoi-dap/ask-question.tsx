@@ -9,9 +9,9 @@ export function AskQuestion() {
   const t = useTranslations("QAAsk")
 
   return (
-    <section className="py-16 bg-muted/30">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-card rounded-2xl border border-border p-6 md:p-8">
+    <section className="marketing-section py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
+        <div className="rounded-2xl border border-white/70 bg-card/85 p-6 shadow-sm shadow-primary/10 backdrop-blur-sm dark:border-white/10 md:p-8">
           <div className="text-center mb-6">
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
               <Sparkles className="w-4 h-4" />

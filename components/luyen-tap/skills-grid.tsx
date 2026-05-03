@@ -62,14 +62,14 @@ export function SkillsGrid() {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null)
 
   return (
-    <section className="py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="marketing-section py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
         <div className="grid md:grid-cols-2 gap-6">
           {skills.map((skill) => (
             <div
               key={skill.id}
               className={cn(
-                "group relative bg-card rounded-2xl border border-border p-6 transition-all duration-300 hover:shadow-lg",
+                "group relative rounded-2xl border border-white/70 bg-card/85 p-6 shadow-sm shadow-primary/10 backdrop-blur-sm transition-all duration-300 hover:shadow-lg dark:border-white/10",
                 hoveredSkill === skill.id && "border-primary/50"
               )}
               onMouseEnter={() => setHoveredSkill(skill.id)}

@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
         router.replace(pathname, { locale: next })
       }}
     >
-      <SelectTrigger className="h-8 w-[130px] text-xs border-muted-foreground/30">
+      <SelectTrigger className="h-9 w-[120px] rounded-lg border-white/16 bg-white/6 text-xs text-[#e9e2ff] hover:border-[#dba9ff55]">
         <SelectValue placeholder={t("language")} />
       </SelectTrigger>
       <SelectContent>

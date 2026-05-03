@@ -25,7 +25,7 @@ export function ExamProgressRail({ current, labels }: Props) {
   const activeIndex = STEP_ORDER.indexOf(current)
 
   return (
-    <div className="border-b border-zinc-200 bg-zinc-50/80 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-900/80">
+    <div className="border-b border-white/40 bg-white/65 px-3 py-2 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/60">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-1 sm:justify-between sm:gap-2">
         {STEP_ORDER.map((step, i) => {
           const Icon = icons[step]
@@ -36,7 +36,7 @@ export function ExamProgressRail({ current, labels }: Props) {
               key={step}
               className={cn(
                 "flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg px-2 py-2 text-xs font-medium sm:flex-initial sm:px-3",
-                isActive && "bg-primary text-primary-foreground shadow-sm",
+                isActive && "bg-linear-to-r from-primary to-accent text-white shadow-sm shadow-primary/30",
                 isDone && !isActive && "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-100",
                 !isDone && !isActive && "text-zinc-500 dark:text-zinc-400",
               )}

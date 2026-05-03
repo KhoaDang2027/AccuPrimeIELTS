@@ -34,7 +34,7 @@ export async function SkillsSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-card">
+    <section className="marketing-section relative overflow-hidden py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>

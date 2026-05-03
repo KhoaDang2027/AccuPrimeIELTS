@@ -6,42 +6,57 @@ export async function Footer() {
   const t = await getTranslations("Footer")
 
   const links = [
+    { name: t("linkProducts"), href: "/san-pham" },
+    { name: t("linkOrders"), href: "/don-hang" },
+    { name: t("linkHistory"), href: "/lich-su-thi" },
+    { name: t("linkAccount"), href: "/tai-khoan" },
+    { name: t("linkAdmin"), href: "/quan-tri" },
     { name: t("terms"), href: "#" },
     { name: t("privacy"), href: "#" },
     { name: t("contact"), href: "#" },
   ]
 
   return (
-    <footer className="bg-foreground text-background py-12">
+    <footer className="marketing-footer-surface relative overflow-hidden py-12 text-[#f3eaff]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <div className="text-center md:text-left">
             <Link
               href="/"
-              className="block w-fit max-w-full mx-auto md:mx-0 md:inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/40 focus-visible:ring-offset-2 focus-visible:ring-offset-foreground rounded-sm"
+              className="block w-fit max-w-full mx-auto md:mx-0 md:inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0824]"
             >
               <BrandLogo variant="footer" />
             </Link>
-            <p className="text-background/60 text-sm mt-3">{t("tagline")}</p>
+            <p className="mt-3 text-sm text-[#d6c9f5]">{t("tagline")}</p>
           </div>
 
           <div className="text-center">
             <nav className="flex flex-wrap justify-center gap-6">
-              {links.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-background/80 hover:text-background transition-colors text-sm"
-                >
-                  {link.name}
-                </a>
-              ))}
+              {links.map((link) =>
+                link.href.startsWith("/") ? (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className="text-sm text-[#d6c9f5] transition-colors hover:text-white"
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    className="text-sm text-[#d6c9f5] transition-colors hover:text-white"
+                  >
+                    {link.name}
+                  </a>
+                ),
+              )}
             </nav>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-background/10 text-center">
-          <p className="text-background/60 text-sm">
+        <div className="mt-8 border-t border-white/[0.07] pt-8 text-center">
+          <p className="text-sm text-[#b9a6ea]">
             © {new Date().getFullYear()} {t("copyright")}
           </p>
         </div>

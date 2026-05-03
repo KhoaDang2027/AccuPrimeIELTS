@@ -21,13 +21,13 @@ export function FAQSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-card">
+    <section className="marketing-section relative overflow-hidden py-18 sm:py-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
             {t("title")}
           </h2>
-          <p className="text-muted-foreground text-lg text-pretty">{t("subtitle")}</p>
+          <p className="text-muted-foreground text-base sm:text-lg text-pretty">{t("subtitle")}</p>
         </div>
 
         <Accordion type="single" collapsible className="flex flex-col gap-4">
@@ -35,7 +35,7 @@ export function FAQSection() {
             <AccordionItem
               key={index}
               value={`item-${index}`}
-              className="overflow-hidden rounded-xl border border-border bg-card px-6 shadow-sm data-[state=open]:bg-primary/5"
+              className="overflow-hidden rounded-2xl border border-white/70 bg-card/90 px-6 shadow-sm shadow-primary/10 backdrop-blur-sm data-[state=open]:bg-primary/5 dark:border-white/10"
             >
               <AccordionTrigger className="text-left hover:no-underline py-4">
                 <span className="font-medium text-foreground">{faq.question}</span>

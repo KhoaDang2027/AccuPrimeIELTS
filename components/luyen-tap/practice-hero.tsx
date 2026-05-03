@@ -1,39 +1,53 @@
-import { Sparkles, BookOpen, Headphones, PenTool, Mic } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import { Sparkles, BookOpen, Headphones, PenTool, Mic } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
 export async function PracticeHero() {
-  const t = await getTranslations("PracticeHero")
+  const t = await getTranslations("PracticeHero");
 
   const skills = [
     { icon: Headphones, name: t("skillListening"), color: "text-blue-500" },
     { icon: BookOpen, name: t("skillReading"), color: "text-green-500" },
     { icon: PenTool, name: t("skillWriting"), color: "text-orange-500" },
     { icon: Mic, name: t("skillSpeaking"), color: "text-pink-500" },
-  ]
+  ];
 
   return (
-    <section className="bg-primary/5 py-12 md:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-accent/20 text-accent-foreground px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <Sparkles className="w-4 h-4 text-accent" />
-            {t("badge")}
+    <section className="marketing-section relative overflow-hidden pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_12%_4%,rgba(176,94,255,0.14),transparent_38%),radial-gradient(circle_at_86%_18%,rgba(86,172,255,0.12),transparent_34%)]" />
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr]">
+          <div className="text-center lg:text-left">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/12 px-4 py-2 text-sm font-medium text-primary">
+              <Sparkles className="h-4 w-4" />
+              {t("badge")}
+            </div>
+            <h1 className="mb-6 text-5xl font-extrabold leading-[1.03] tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl">
+              {t("title")}
+            </h1>
+            <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-[#d6c9f5] lg:mx-0 lg:text-lg">
+              {t("body")}
+            </p>
           </div>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">{t("title")}</h1>
-          <p className="text-lg text-muted-foreground mb-8 text-pretty">{t("body")}</p>
 
-          <div className="flex justify-center gap-6 md:gap-10">
-            {skills.map((skill) => (
-              <div key={skill.name} className="text-center">
-                <div className="w-14 h-14 md:w-16 md:h-16 bg-card rounded-xl flex items-center justify-center border border-border mb-2 mx-auto shadow-sm">
-                  <skill.icon className={`w-7 h-7 md:w-8 md:h-8 ${skill.color}`} />
+          <div className="rounded-2xl border border-white/20 bg-[#1a1140]/68 p-5 shadow-2xl shadow-primary/20 backdrop-blur-md">
+            <div className="grid grid-cols-2 gap-3">
+              {skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="rounded-xl border border-white/12 bg-white/6 p-4 text-center"
+                >
+                  <skill.icon
+                    className={`mx-auto mb-2 h-6 w-6 ${skill.color}`}
+                  />
+                  <span className="text-sm font-medium text-[#d6c9f5]">
+                    {skill.name}
+                  </span>
                 </div>
-                <span className="text-sm font-medium text-muted-foreground">{skill.name}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

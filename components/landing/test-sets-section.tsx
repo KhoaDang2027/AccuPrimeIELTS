@@ -26,7 +26,7 @@ export async function TestSetsSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-background">
+    <section className="marketing-section relative overflow-hidden py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>
@@ -37,7 +37,7 @@ export async function TestSetsSection() {
           {testSets.map((set, index) => (
             <Card
               key={index}
-              className={`overflow-hidden group hover:shadow-xl transition-all duration-300 bg-gradient-to-br ${set.color}`}
+              className={`overflow-hidden group hover:shadow-xl transition-all duration-300 bg-linear-to-br ${set.color}`}
             >
               <CardHeader className="pb-2">
                 <div className={`w-14 h-14 rounded-2xl ${set.iconBg} flex items-center justify-center mb-4`}>
@@ -47,7 +47,7 @@ export async function TestSetsSection() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground">{set.description}</p>
-                <Button className="group/btn bg-primary hover:bg-primary/90">
+                <Button className="group/btn">
                   {t("cta")}
                   <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                 </Button>

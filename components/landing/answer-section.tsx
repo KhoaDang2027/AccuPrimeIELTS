@@ -23,7 +23,7 @@ export async function AnswerSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-background">
+    <section className="marketing-section relative overflow-hidden py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
@@ -55,7 +55,7 @@ export async function AnswerSection() {
 
                 <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
                   <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center shrink-0 mt-0.5">
                       <CheckCircle2 className="w-4 h-4 text-white" />
                     </div>
                     <div>
@@ -76,7 +76,7 @@ export async function AnswerSection() {
             <div className="space-y-4">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center shrink-0">
                     <feature.icon className="w-5 h-5 text-green-600" />
                   </div>
                   <div>

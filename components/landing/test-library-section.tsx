@@ -38,16 +38,16 @@ export async function TestLibrarySection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-card">
+    <section className="marketing-section relative overflow-hidden py-18 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">{t("subtitle")}</p>
+        <div className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">{t("subtitle")}</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {testTypes.map((type, index) => (
-            <Card key={index} className="group hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+            <Card key={index} className="group relative overflow-hidden border-white/70 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15 transition-all duration-300 dark:border-white/10">
               <div className="absolute top-4 right-4">
                 <Badge className={type.badgeColor}>{type.badge}</Badge>
               </div>

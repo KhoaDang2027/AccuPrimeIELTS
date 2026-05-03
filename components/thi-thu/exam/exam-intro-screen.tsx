@@ -22,7 +22,8 @@ export function ExamIntroScreen({ testTitle, onStart }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-100 dark:bg-zinc-950">
-      <header className="border-b border-zinc-200 bg-white px-4 py-4 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_5%,rgba(99,102,241,0.14),transparent_38%),radial-gradient(circle_at_85%_70%,rgba(6,182,212,0.14),transparent_34%)]" />
+      <header className="border-b border-white/40 bg-white/70 px-4 py-4 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/60">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <Button variant="ghost" size="sm" asChild>
             <Link href="/thi-thu" className="gap-1.5">
@@ -34,7 +35,7 @@ export function ExamIntroScreen({ testTitle, onStart }: Props) {
       </header>
 
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-12">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="rounded-2xl border border-white/70 bg-white/90 p-8 shadow-xl shadow-primary/15 backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/85">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t("introBadge")}</p>
           <h1 className="mt-2 text-2xl font-bold text-zinc-900 dark:text-zinc-50">{testTitle}</h1>
           <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{t("introBody")}</p>
@@ -43,7 +44,7 @@ export function ExamIntroScreen({ testTitle, onStart }: Props) {
             {items.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="flex items-center gap-3 rounded-lg border border-zinc-100 bg-zinc-50 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-800/50"
+                className="flex items-center gap-3 rounded-lg border border-white/70 bg-zinc-50/90 px-4 py-3 dark:border-white/10 dark:bg-zinc-800/50"
               >
                 <Icon className="h-5 w-5 shrink-0 text-primary" />
                 <span className="text-sm font-medium text-zinc-800 dark:text-zinc-200">{label}</span>

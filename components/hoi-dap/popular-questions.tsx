@@ -134,9 +134,9 @@ export function PopularQuestions() {
   const t = useTranslations("QAPopular")
 
   return (
-    <section className="py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
+    <section className="marketing-section py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
+        <div className="mb-10 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-foreground">{t("heading")}</h2>
             <p className="text-muted-foreground mt-1">{t("subheading")}</p>
@@ -151,7 +151,7 @@ export function PopularQuestions() {
           {questions.map((question) => (
             <div
               key={question.id}
-              className="bg-card rounded-xl border border-border p-5 hover:border-primary/30 transition-colors group cursor-pointer"
+              className="group cursor-pointer rounded-xl border border-white/70 bg-card/85 p-5 shadow-sm shadow-primary/10 backdrop-blur-sm transition-colors hover:border-primary/30 dark:border-white/10"
             >
               <div className="flex gap-4">
                 <div className="hidden sm:block shrink-0">
@@ -215,7 +215,7 @@ export function PopularQuestions() {
           ))}
         </div>
 
-        <div className="text-center mt-10">
+        <div className="mt-12 text-center">
           <Button variant="outline" size="lg">
             {t("seeMore")}
           </Button>

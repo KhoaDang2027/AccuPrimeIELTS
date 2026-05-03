@@ -3,7 +3,7 @@
 import type { FormEvent } from "react"
 import { useState } from "react"
 import { useTranslations } from "next-intl"
-import { Link } from "@/i18n/navigation"
+import { Link, useRouter } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -16,14 +16,44 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { createBrowserApiServices } from "@/lib/api"
 
 export function RegisterForm() {
   const t = useTranslations("Auth")
+  const router = useRouter()
   const [agreed, setAgreed] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!agreed) return
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const email = String(formData.get("email") ?? "").trim()
+    const password = String(formData.get("password") ?? "")
+    const passwordConfirm = String(formData.get("passwordConfirm") ?? "")
+    if (!email || !password) return
+    if (password !== passwordConfirm) {
+      setError("Mật khẩu nhập lại không khớp.")
+      return
+    }
+
+    setLoading(true)
+    setError(null)
+
+    try {
+      const api = createBrowserApiServices()
+      await api.auth.register({
+        username: email,
+        password,
+      })
+      router.push("/dang-nhap")
+    } catch {
+      setError("Đăng ký thất bại. Vui lòng kiểm tra dữ liệu hoặc API.")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -100,8 +130,9 @@ export function RegisterForm() {
           </div>
         </CardContent>
         <CardFooter className="mt-2 flex flex-col gap-4 border-t bg-muted/20 pt-8">
-          <Button type="submit" className="w-full" disabled={!agreed}>
-            {t("submitRegister")}
+          {error ? <p className="w-full text-center text-sm text-red-600">{error}</p> : null}
+          <Button type="submit" className="w-full" disabled={!agreed || loading}>
+            {loading ? "Đang đăng ký..." : t("submitRegister")}
           </Button>
           <p className="text-center text-sm text-muted-foreground">
             {t("hasAccount")}{" "}

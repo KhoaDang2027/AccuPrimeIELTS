@@ -1,64 +1,101 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #070519;
+  --foreground: #e4e7f2;
+  --card: #0c0a20;
+  --card-foreground: #fff;
+  --popover: #0c0a20;
+  --popover-foreground: #fff;
+  --primary: #d05be6;
+  --primary-foreground: #fff;
+  --secondary: #21253a;
+  --secondary-foreground: #fff;
+  --muted: #21253a;
+  --muted-foreground: #959bb3;
+  --accent: #21253a;
+  --accent-foreground: #fff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #323751;
+  --input: #323751;
+  --ring: #b05eff;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.18 0.03 285);
+  --sidebar-foreground: oklch(0.96 0.01 265);
+  --sidebar-primary: oklch(0.72 0.22 293);
+  --sidebar-primary-foreground: oklch(0.99 0.01 265);
+  --sidebar-accent: oklch(0.26 0.04 282);
+  --sidebar-accent-foreground: oklch(0.96 0.01 265);
+  --sidebar-border: oklch(0.33 0.04 282);
+  --sidebar-ring: oklch(0.72 0.22 293);
+  --marketing-btn-border: rgba(246, 212, 255, 0.34);
+  --marketing-btn-inset-shadow: rgba(255, 255, 255, 0.22);
+  --marketing-shell-bg-image:
+    radial-gradient(
+      ellipse at top,
+      rgba(190, 106, 255, 0.34) 0%,
+      rgba(190, 106, 255, 0) 42%
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(86, 172, 255, 0.18) 0%,
+      rgba(86, 172, 255, 0) 36%
+    ),
+    radial-gradient(
+      circle at 16% 36%,
+      rgba(177, 94, 255, 0.14) 0%,
+      rgba(177, 94, 255, 0) 38%
+    ),
+    linear-gradient(
+      180deg,
+      #140b33 0%,
+      #0d0826 40%,
+      #070519 100%
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 63px,
+      rgba(176, 94, 255, 0.08) 64px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 63px,
+      rgba(176, 94, 255, 0.06) 64px
+    );
+  --marketing-shell-bg-color: #140b33;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #070519;
+  --foreground: #e4e7f2;
+  --card: #0c0a20;
+  --card-foreground: #fff;
+  --popover: #0c0a20;
+  --popover-foreground: #fff;
+  --primary: #d05be6;
+  --primary-foreground: #fff;
+  --secondary: #21253a;
+  --secondary-foreground: #fff;
+  --muted: #21253a;
+  --muted-foreground: #959bb3;
+  --accent: #21253a;
+  --accent-foreground: #fff;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
+  --border: #323751;
+  --input: #323751;
+  --ring: #b05eff;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -72,11 +109,175 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
+  --marketing-btn-border: rgba(246, 212, 255, 0.34);
+  --marketing-btn-inset-shadow: rgba(255, 255, 255, 0.22);
+}
+
+.marketing-theme {
+  --background: #140b33;
+  --foreground: #e4e7f2;
+  --muted-foreground: #959bb3;
+  --border: #323751;
+  --input: #323751;
+  --card: #0c0a20;
+  --card-foreground: #fff;
+  --popover: #0c0a20;
+  --popover-foreground: #fff;
+  --primary: #d05be6;
+  --primary-foreground: #fff;
+  --secondary: #21253a;
+  --secondary-foreground: #fff;
+  --muted: #21253a;
+  --accent: #21253a;
+  --accent-foreground: #fff;
+  --ring: #b05eff;
+  --marketing-text-secondary: #c1c6da;
+  --marketing-gradient-blue: #56acff;
+  --marketing-tag-border: #15143a;
+  --marketing-tag-border-from: #443c85;
+  --marketing-tag-border-to: #15143a;
+  --marketing-tag-bg-from: #3f3a5366;
+  --marketing-tag-bg-to: #13111966;
+  --marketing-accent: #d05be6;
+  --marketing-accent-deep: #9100e6;
+  --marketing-accent-bloom: #a100ff;
+  --marketing-accent-line: #b433ff;
+  --marketing-accent-blur: #9300e8;
+  --marketing-accent-btn-border: #dba9ff;
+  --marketing-accent-btn-inset: #d6bfff;
+  --marketing-accent-label-text: #d48aff;
+  --marketing-accent-title-from: #efd3ff;
+  --marketing-accent-title-to: #a100ff;
+  --marketing-accent-laser: #cf9eff;
+  --marketing-accent-pricing-from: #c054ff;
+  --marketing-accent-pricing-mid: #e2b0ff;
+  --marketing-accent-card-bg: #44006b33;
+  --marketing-accent-bloom-03: #a100ff08;
+  --marketing-accent-bloom-20: #a100ff33;
+  --marketing-accent-bloom-30: #a100ff4d;
+  --marketing-accent-bloom-12: #a100ff1f;
+  --marketing-accent-bloom-25: #a100ff40;
+  --marketing-accent-bloom-45: #a100ff73;
+  --marketing-accent-grid-border: #5032a02e;
+  --marketing-accent-card-bloom-40: #b433ff66;
+  --marketing-accent-card-shadow: #d07fffcc;
+  --marketing-accent-instructor-from: #d05be6;
+  --marketing-accent-instructor-to: #56acff;
+  --marketing-illus-border: #9767ff1f;
+  --marketing-illus-border-inner: #9767ff1a;
+  --marketing-illus-bg: #9767ff26;
+  --marketing-illus-code: #9767ff4d;
+  --marketing-illus-grid: #9767ff14;
+  --marketing-illus-text-muted: #8d81bd;
+  --marketing-illus-text-light: #cdbeff;
+  --marketing-illus-dot-1: #7c3aed;
+  --marketing-illus-dot-2: #d946ef;
+  --marketing-illus-dot-3: #4349e3;
+  --marketing-illus-donut-track: #633ce64d;
+  --marketing-illus-donut-from: #b53efa;
+  --marketing-illus-donut-mid: #d946ef;
+  --marketing-illus-donut-to: #4349e3;
+  --marketing-pain-shadow: #9100e612;
+  --marketing-pain-shadow-primary: #9100e61f;
+  --marketing-pain-hover-border: #b433ff40;
+  --marketing-pain-hover-shadow: #9100e638;
+  --marketing-pain-hover-glow: #b433ff0f;
+  --marketing-pain-glow-center: #b433ffb3;
+  --marketing-pain-glow-mid: #b433ff59;
+  --marketing-shimmer-shadow: #c054ff40;
+  --marketing-shimmer-glow: #c054ff66;
+  --marketing-grain-noise-bg: #9100e62e;
+  --marketing-grain-sheen: linear-gradient(
+    135deg,
+    #b05eff4d 0%,
+    #9100e614 40%,
+    transparent 50%,
+    #d05be614 60%,
+    #b05eff33 100%
+  );
+  --marketing-grain-border: linear-gradient(
+    135deg,
+    #dba9ff80 0%,
+    #b05eff26 50%,
+    #dba9ff66 100%
+  );
+  --marketing-dotgrid-base: #b05eff26;
+  --marketing-dotgrid-active: #dba9ff99;
+  --marketing-purple-deep: var(--marketing-accent-deep);
+  --marketing-purple-bloom: var(--marketing-accent-bloom);
+  --marketing-purple-accent: var(--marketing-accent);
+  --marketing-purple-line: var(--marketing-accent-line);
+  --marketing-btn-border: var(--marketing-accent-btn-border);
+  --marketing-btn-inset-shadow: var(--marketing-accent-btn-inset);
+  --marketing-info: #14ddfc;
+  --marketing-success: #3ad7ac;
+  --marketing-error: #f97066;
+  --marketing-node-bg: #151828;
+  --marketing-node-active-bg: #14ddfc26;
+  --marketing-node-success-bg: #12b76a26;
+  --marketing-node-error-bg: #f9706626;
+  --marketing-purple-bg: #9100e626;
+  --marketing-code-keyword: #c792ea;
+  --marketing-code-text: #eff;
+  --marketing-code-cyan: #89ddff;
+  --marketing-code-func: #82aaff;
+  --marketing-code-number: #f78c6c;
+  --marketing-code-tag: #f07178;
+  --marketing-code-string: #c3e88d;
+  --lesson-bg-primary: #070519;
+  --lesson-bg-secondary: #21253a;
+  --lesson-bg-disabled: #151828;
+  --lesson-bg-card: #0c0a20;
+  --lesson-text-primary: #fff;
+  --lesson-text-secondary: #d5d3d1;
+  --lesson-text-placeholder: #959bb3;
+  --lesson-text-disabled: #4a4f6c;
+  --lesson-text-highlight: var(--marketing-accent);
+  --lesson-border-primary: #323751;
+  --lesson-border-secondary: #21253a;
+  --lesson-icon-info: #14ddfc;
+  --lesson-icon-info-bg: #14ddfc26;
+  --lesson-icon-success: #3ad7ac;
+  --lesson-icon-error: #f97066;
+  --lesson-success: #12b76a;
+  --lesson-success-bg: #054f31;
+  --lesson-error-bg: #7a271a;
+  --lesson-purple-gradient-from: var(--marketing-accent-deep);
+  --lesson-purple-gradient-to: var(--marketing-accent);
+  --lesson-purple-border: var(--marketing-accent-btn-border);
+  --lesson-purple-inset-shadow: var(--marketing-accent-btn-inset);
+  --lesson-purple-accent: var(--marketing-accent-line);
+  --lesson-purple-bg: var(--marketing-accent-bloom-12);
+  --lesson-purple-spotlight: var(--marketing-accent-bloom-30);
+  --lesson-callout-info-border: #acd1ff;
+  --lesson-callout-info-shadow: #0034adcc;
+  --lesson-callout-ok-border: #adffe4;
+  --lesson-callout-ok-shadow: #006c43cc;
+  --lesson-callout-warn-border: #ffafa4;
+  --lesson-callout-warn-shadow: #aa1500cc;
+  --lesson-callout-gradient: #cfe0ff;
+  --lesson-outline-from: #6366f1;
+  --lesson-outline-to: #a855f7;
+  --lesson-outline-accent: #ec4899;
+  --lesson-outline-track: #6366f133;
+  --lesson-success-text: #fff;
+  --lesson-error-text: #fff;
+  --lesson-quiz-selected-border: #fff;
+  --lesson-quiz-selected-bg-from: #3f3a5366;
+  --lesson-quiz-selected-bg-to: #13111966;
+  --lesson-table-stripe: #ffffff05;
+  --lesson-grain-overlay-opacity: 1;
+  --lesson-code-foreground: #c1c6da;
+  --lesson-code-comment: #959bb3;
+  --lesson-code-keyword: #b05eff;
+  --lesson-code-string: #3ad7ac;
+  --lesson-code-number: #14ddfc;
+  --lesson-code-tag: #f97066;
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -118,8 +319,258 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--marketing-shell-bg-image);
+    background-color: var(--marketing-shell-bg-color);
+  }
+
+  /*
+    Nền “một thể”: gradient + lưới chỉ để trên `<main>` (bg-fixed trong marketingMainSurfaceClass).
+    Body trong suốt để không chồng thêm một lớp nền khác khi overscroll.
+  */
+  .marketing-theme body {
+    background-image: none;
+    background-color: transparent;
+  }
+
+  .marketing-theme [class*="bg-zinc-950"] {
+    background-color: color-mix(
+      in oklab,
+      var(--background) 88%,
+      black
+    ) !important;
+  }
+
+  .marketing-theme [class*="bg-zinc-900"] {
+    background-color: color-mix(in oklab, var(--card) 92%, black) !important;
+  }
+
+  .marketing-theme [class*="bg-white/"] {
+    background-color: color-mix(
+      in oklab,
+      var(--card) 55%,
+      transparent
+    ) !important;
+  }
+
+  .marketing-theme [class*="text-zinc-100"],
+  .marketing-theme [class*="text-zinc-200"],
+  .marketing-theme [class*="text-zinc-300"] {
+    color: var(--foreground) !important;
+  }
+
+  .marketing-theme [class*="text-zinc-400"],
+  .marketing-theme [class*="text-zinc-500"] {
+    color: var(--muted-foreground) !important;
+  }
+
+  .marketing-theme .text-muted-foreground {
+    color: #c1c6da !important;
+  }
+
+  .marketing-theme .text-primary-foreground\/80 {
+    color: #d6c9f5 !important;
+  }
+
+  .marketing-theme h1,
+  .marketing-theme h2,
+  .marketing-theme h3,
+  .marketing-theme h4 {
+    color: #fff;
+  }
+
+  .marketing-cta {
+    background: linear-gradient(to right, rgb(145, 0, 230), rgb(208, 91, 230));
+    border: 1px solid var(--marketing-btn-border);
+    box-shadow:
+      inset 0 -4px 16px 0 var(--marketing-btn-inset-shadow),
+      0 6px 22px rgba(145, 0, 230, 0.35);
+  }
+}
+
+@layer utilities {
+  @keyframes chandelierGlow {
+    0%,
+    100% {
+      opacity: 0.72;
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(2px) scale(1.04);
+    }
+  }
+
+  @keyframes chandelierBeam {
+    0%,
+    100% {
+      opacity: 0.5;
+      filter: blur(10px);
+    }
+    50% {
+      opacity: 0.82;
+      filter: blur(6px);
+    }
+  }
+
+  @keyframes chandelierDriftLeft {
+    0%,
+    100% {
+      transform: translateX(-70%) rotate(18deg);
+      opacity: 0.46;
+    }
+    50% {
+      transform: translateX(-67%) rotate(15deg);
+      opacity: 0.76;
+    }
+  }
+
+  @keyframes chandelierDriftRight {
+    0%,
+    100% {
+      transform: translateX(-30%) rotate(-18deg);
+      opacity: 0.44;
+    }
+    50% {
+      transform: translateX(-33%) rotate(-15deg);
+      opacity: 0.74;
+    }
+  }
+
+  @keyframes chandelierCorePulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: translateX(-50%) scaleX(1);
+      filter: blur(10px);
+    }
+    50% {
+      opacity: 0.9;
+      transform: translateX(-50%) scaleX(1.08);
+      filter: blur(6px);
+    }
+  }
+
+  @keyframes chandelierShimmer {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 0) scaleX(0.7);
+    }
+    20% {
+      opacity: 0.52;
+    }
+    50% {
+      opacity: 0.16;
+      transform: translate(-50%, 8px) scaleX(1.04);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, 20px) scaleX(0.84);
+    }
+  }
+
+  .animate-chandelier-glow {
+    animation: chandelierGlow 7s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  .animate-chandelier-beam {
+    animation: chandelierBeam 8.5s ease-in-out infinite;
+    will-change: opacity, filter;
+  }
+
+  .animate-chandelier-left {
+    animation:
+      chandelierBeam 9.2s ease-in-out infinite,
+      chandelierDriftLeft 10.2s ease-in-out infinite;
+    will-change: opacity, filter, transform;
+  }
+
+  .animate-chandelier-right {
+    animation:
+      chandelierBeam 9.8s ease-in-out infinite 0.7s,
+      chandelierDriftRight 11s ease-in-out infinite 0.5s;
+    will-change: opacity, filter, transform;
+  }
+
+  .animate-chandelier-core {
+    animation: chandelierCorePulse 8s ease-in-out infinite;
+    will-change: opacity, filter, transform;
+  }
+
+  .animate-chandelier-shimmer {
+    animation: chandelierShimmer 6s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  @keyframes marketingBackgroundFloat {
+    0%,
+    100% {
+      background-position:
+        50% -8%,
+        82% 24%,
+        16% 36%,
+        0 0,
+        0 0,
+        0 0;
+    }
+    50% {
+      background-position:
+        50% -2%,
+        78% 28%,
+        20% 32%,
+        0 0,
+        12px 0,
+        0 12px;
+    }
+  }
+
+  @keyframes marketingBackgroundPulse {
+    0%,
+    100% {
+      filter: saturate(1) brightness(1);
+    }
+    50% {
+      filter: saturate(1.08) brightness(1.04);
+    }
+  }
+
+  .marketing-page-bg {
+    background-image: var(--marketing-shell-bg-image);
+    background-color: var(--marketing-shell-bg-color);
+  }
+
+  .animate-marketing-bg {
+    animation:
+      marketingBackgroundFloat 18s ease-in-out infinite,
+      marketingBackgroundPulse 9s ease-in-out infinite;
+    will-change: background-position, filter;
+  }
+
+  /*
+    Panel marketing: không kẻ “dải nền” riêng — để một lớp gradient trên <main> nhìn xuyên suốt.
+    Ánh sáng cục bộ chỉ nằm trong từng section (MarketingHeroAtmosphere v.v.).
+  */
+  .marketing-section {
+    position: relative;
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .marketing-header-surface {
+    position: relative;
+    background-image: none;
+    background-color: transparent;
+  }
+
+  .marketing-footer-surface {
+    position: relative;
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
   }
 }

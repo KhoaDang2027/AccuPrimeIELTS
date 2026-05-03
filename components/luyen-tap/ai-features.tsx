@@ -15,8 +15,8 @@ export async function AIFeatures() {
   const t = await getTranslations("PracticeAIFeatures")
 
   return (
-    <section className="py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="marketing-section py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
             <Sparkles className="w-4 h-4" />
@@ -30,7 +30,7 @@ export async function AIFeatures() {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-card rounded-xl border border-border p-6 hover:border-primary/30 transition-colors"
+              className="rounded-xl border border-white/70 bg-card/85 p-6 shadow-sm shadow-primary/10 backdrop-blur-sm transition-colors hover:border-primary/30 dark:border-white/10"
             >
               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
                 <feature.icon className="w-6 h-6 text-primary" />
@@ -42,7 +42,7 @@ export async function AIFeatures() {
         </div>
 
         <div className="text-center mt-12">
-          <Button size="lg" className="bg-primary hover:bg-primary/90">
+          <Button size="lg">
             <Sparkles className="w-5 h-5 mr-2" />
             {t("cta")}
           </Button>

@@ -17,22 +17,20 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  MOCK_PASSAGE_PARAGRAPHS,
-  MOCK_PASSAGE_TITLE,
-  MOCK_READING_QUESTIONS,
-} from "./mock-reading-content"
+import type { ExamSectionData } from "./exam-data"
 import { ExamProgressRail, type ExamPhase } from "./exam-progress-rail"
 
 const SECTION_SECONDS = 20 * 60
 
 type Props = {
   testTitle: string
+  data: ExamSectionData
   /** `standalone`: nộp bài → màn hình kết quả. `fullTest`: nộp → chuyển phần Writing. */
   mode?: "standalone" | "fullTest"
   stepLabels?: Record<ExamPhase, string>
   onCompleteSection?: () => void
   onBack?: () => void
+  onAnswersChange?: (answers: Record<number, string>) => void
 }
 
 function formatTime(totalSec: number) {
@@ -43,16 +41,18 @@ function formatTime(totalSec: number) {
 
 export function ReadingExamView({
   testTitle,
+  data,
   mode = "standalone",
   stepLabels,
   onCompleteSection,
   onBack,
+  onAnswersChange,
 }: Props) {
   const t = useTranslations("ExamReading")
   const isFull = mode === "fullTest"
   const [remaining, setRemaining] = useState(SECTION_SECONDS)
   const [answers, setAnswers] = useState<Record<number, string>>({})
-  const [activeQ, setActiveQ] = useState(1)
+  const [activeQ, setActiveQ] = useState(data.questions[0]?.id ?? 0)
   const [highlightOn, setHighlightOn] = useState(false)
   const [noteOn, setNoteOn] = useState(false)
   const [notes, setNotes] = useState("")
@@ -66,6 +66,10 @@ export function ReadingExamView({
     }, 1000)
     return () => window.clearInterval(id)
   }, [remaining, submitted])
+
+  useEffect(() => {
+    onAnswersChange?.(answers)
+  }, [answers, onAnswersChange])
 
   const handleConfirmSubmit = useCallback(() => {
     setConfirmOpen(false)
@@ -85,8 +89,8 @@ export function ReadingExamView({
   }, [])
 
   const answeredCount = useMemo(
-    () => MOCK_READING_QUESTIONS.filter((q) => answers[q.id]).length,
-    [answers],
+    () => data.questions.filter((q) => answers[q.id]).length,
+    [answers, data.questions],
   )
 
   const scrollToQuestion = useCallback((id: number) => {
@@ -96,13 +100,14 @@ export function ReadingExamView({
 
   if (submitted && !isFull) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-100 p-6 dark:bg-zinc-950">
-        <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 text-center shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="relative flex min-h-screen flex-col items-center justify-center bg-zinc-100 p-6 dark:bg-zinc-950">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_5%,rgba(99,102,241,0.14),transparent_38%),radial-gradient(circle_at_85%_70%,rgba(6,182,212,0.14),transparent_34%)]" />
+        <div className="w-full max-w-md rounded-2xl border border-white/70 bg-white/90 p-8 text-center shadow-xl shadow-primary/15 backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/85">
           <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">{t("submittedTitle")}</h1>
           <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
             {t("submittedBody", {
               answered: answeredCount,
-              total: MOCK_READING_QUESTIONS.length,
+              total: data.questions.length,
             })}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
@@ -119,9 +124,10 @@ export function ReadingExamView({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="relative flex min-h-screen flex-col bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_5%,rgba(99,102,241,0.1),transparent_38%),radial-gradient(circle_at_85%_70%,rgba(6,182,212,0.1),transparent_34%)]" />
       {/* Thanh trên — giống giao diện thi máy */}
-      <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 bg-white px-4 py-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-white/40 bg-white/70 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/60">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           {isFull && onBack ? (
             <Button variant="ghost" size="sm" type="button" className="shrink-0 gap-1.5 px-2" onClick={onBack}>
@@ -196,11 +202,11 @@ export function ReadingExamView({
                   {isFull
                     ? t("submitDescFull", {
                         answered: answeredCount,
-                        total: MOCK_READING_QUESTIONS.length,
+                        total: data.questions.length,
                       })
                     : t("submitDesc", {
                         answered: answeredCount,
-                        total: MOCK_READING_QUESTIONS.length,
+                        total: data.questions.length,
                       })}
                 </DialogDescription>
               </DialogHeader>
@@ -223,15 +229,15 @@ export function ReadingExamView({
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <section
           className={cn(
-            "min-h-[40vh] flex-1 overflow-y-auto border-b border-zinc-200 bg-white lg:min-h-0 lg:max-w-[50%] lg:border-b-0 lg:border-r dark:border-zinc-800 dark:bg-zinc-900",
+            "min-h-[40vh] flex-1 overflow-y-auto border-b border-white/50 bg-white/85 lg:min-h-0 lg:max-w-[50%] lg:border-b-0 lg:border-r backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/70",
             highlightOn && "ring-2 ring-inset ring-primary/40",
           )}
         >
           <div className="mx-auto max-w-2xl px-5 py-6 lg:px-8 lg:py-8">
             <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">{t("passageHeading")}</h2>
-            <h3 className="mt-2 text-base font-semibold text-primary">{MOCK_PASSAGE_TITLE}</h3>
+            <h3 className="mt-2 text-base font-semibold text-primary">{data.passageTitle || testTitle}</h3>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-zinc-800 dark:text-zinc-200">
-              {MOCK_PASSAGE_PARAGRAPHS.map((p, i) => (
+              {data.passageParagraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -243,27 +249,27 @@ export function ReadingExamView({
           </div>
         </section>
 
-        <section className="flex min-h-0 flex-1 flex-col overflow-hidden bg-zinc-50 dark:bg-zinc-950">
-          <div className="border-b border-zinc-200 bg-white px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900">
+        <section className="flex min-h-0 flex-1 flex-col overflow-hidden bg-zinc-50/70 backdrop-blur-sm dark:bg-zinc-950/70">
+          <div className="border-b border-white/50 bg-white/80 px-5 py-3 backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/70">
             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-              {t("questionBlock", { from: 1, to: MOCK_READING_QUESTIONS.length })}
+              {t("questionBlock", { from: 1, to: data.questions.length })}
             </p>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("chooseOne")}</p>
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 lg:px-8">
             <div className="mx-auto max-w-xl space-y-10">
-              {MOCK_READING_QUESTIONS.map((q) => (
+              {data.questions.map((q, index) => (
                 <div
                   key={q.id}
                   id={`q-${q.id}`}
                   className={cn(
-                    "scroll-mt-24 rounded-xl border bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900",
+                    "scroll-mt-24 rounded-2xl border border-white/70 bg-white/90 p-5 shadow-sm shadow-primary/10 backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/85",
                     activeQ === q.id && "ring-2 ring-primary/30",
                   )}
                 >
                   <p className="mb-4 font-medium text-zinc-900 dark:text-zinc-50">
-                    {q.id}. {q.prompt}
+                    {index + 1}. {q.prompt}
                   </p>
                   <RadioGroup
                     value={answers[q.id] ?? ""}
@@ -273,7 +279,10 @@ export function ReadingExamView({
                     {q.options.map((opt) => (
                       <div
                         key={opt.key}
-                        className="flex items-start gap-3 rounded-lg border border-transparent px-2 py-2 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                        className={cn(
+                          "flex items-start gap-3 rounded-lg border border-transparent px-2 py-2 transition-all duration-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50",
+                          answers[q.id] === opt.key && "bg-primary/5 ring-1 ring-primary/25",
+                        )}
                       >
                         <RadioGroupItem value={opt.key} id={`q${q.id}-${opt.key}`} className="mt-0.5" />
                         <Label
@@ -290,7 +299,7 @@ export function ReadingExamView({
             </div>
 
             {noteOn && (
-              <div className="mx-auto mt-8 max-w-xl rounded-xl border border-dashed border-zinc-300 bg-white p-4 dark:border-zinc-600 dark:bg-zinc-900">
+              <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-dashed border-zinc-300 bg-white/90 p-4 backdrop-blur-sm dark:border-zinc-600 dark:bg-zinc-900/80">
                 <Label htmlFor="exam-notes" className="text-sm font-medium">
                   {t("notesLabel")}
                 </Label>
@@ -308,11 +317,11 @@ export function ReadingExamView({
       </div>
 
       {/* Thanh số câu — bám đáy */}
-      <footer className="sticky bottom-0 z-30 border-t border-zinc-200 bg-white px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] dark:border-zinc-800 dark:bg-zinc-900">
+      <footer className="sticky bottom-0 z-30 border-t border-white/40 bg-white/80 px-4 py-3 backdrop-blur-xl shadow-[0_-4px_12px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-zinc-900/70">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{t("navigator")}</span>
           <div className="flex flex-wrap gap-1.5">
-            {MOCK_READING_QUESTIONS.map((q) => {
+            {data.questions.map((q, index) => {
               const done = Boolean(answers[q.id])
               const active = activeQ === q.id
               return (
@@ -321,19 +330,19 @@ export function ReadingExamView({
                   type="button"
                   onClick={() => scrollToQuestion(q.id)}
                   className={cn(
-                    "flex h-9 min-w-9 items-center justify-center rounded-md border text-sm font-medium transition-colors",
-                    active && "border-primary bg-primary text-primary-foreground",
+                    "flex h-9 min-w-9 items-center justify-center rounded-md border text-sm font-medium transition-all duration-200 hover:-translate-y-0.5",
+                    active && "marketing-cta border-transparent text-white",
                     !active && done && "border-emerald-500/50 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200",
                     !active && !done && "border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
                   )}
                 >
-                  {q.id}
+                  {index + 1}
                 </button>
               )
             })}
           </div>
           <span className="ml-auto text-xs text-zinc-500 dark:text-zinc-400">
-            {t("progress", { answered: answeredCount, total: MOCK_READING_QUESTIONS.length })}
+            {t("progress", { answered: answeredCount, total: data.questions.length })}
           </span>
         </div>
       </footer>

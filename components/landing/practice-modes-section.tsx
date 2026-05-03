@@ -31,18 +31,18 @@ export async function PracticeModesSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 bg-card">
+    <section className="marketing-section relative overflow-hidden py-18 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 text-balance">{t("title")}</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">{t("subtitle")}</p>
+        <div className="mb-14 text-center">
+          <h2 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl mb-4 text-balance">{t("title")}</h2>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">{t("subtitle")}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {modes.map((mode, index) => (
             <Card
               key={index}
-              className={`overflow-hidden hover:shadow-xl transition-all duration-300 bg-gradient-to-br ${mode.gradient}`}
+              className={`overflow-hidden border-white/70 bg-linear-to-br ${mode.gradient} transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15 dark:border-white/10`}
             >
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between mb-4">
@@ -58,7 +58,7 @@ export async function PracticeModesSection() {
                 <ul className="space-y-2">
                   {mode.features.map((feature, i) => (
                     <li key={i} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                         {index === 0 ? (
                           <Sparkles className="w-3 h-3 text-primary" />
                         ) : (
@@ -70,13 +70,13 @@ export async function PracticeModesSection() {
                   ))}
                 </ul>
 
-                <p className="text-sm text-muted-foreground italic border-l-2 border-primary/30 pl-3">{mode.description}</p>
+                <p className="border-l-2 border-primary/30 pl-3 text-sm text-muted-foreground italic">{mode.description}</p>
 
                 <Button
                   className={
                     index === 0
-                      ? "bg-primary hover:bg-primary/90 w-full"
-                      : "bg-accent hover:bg-accent/90 text-accent-foreground w-full"
+                      ? "w-full"
+                      : "w-full bg-accent hover:bg-accent/90 text-accent-foreground"
                   }
                 >
                   {mode.cta}

@@ -129,8 +129,8 @@ export function PracticeExercises() {
   const diffLabel = (key: DifficultyKey) => t(`diff_${key}`)
 
   return (
-    <section className="py-12 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="marketing-section py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-0">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl font-bold text-foreground">{t("heading")}</h2>
@@ -150,8 +150,8 @@ export function PracticeExercises() {
               className={cn(
                 "inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors",
                 selectedType === type.id
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card border border-border text-muted-foreground hover:text-foreground"
+                  ? "marketing-cta text-white"
+                  : "border border-white/12 bg-white/6 text-[#d6c9f5] hover:text-white"
               )}
             >
               {type.icon && <type.icon className="w-4 h-4" />}
@@ -171,10 +171,12 @@ export function PracticeExercises() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {exercises.map((exercise) => (
+          {exercises.map((exercise) => {
+            const dKey = exercise.difficultyKey as DifficultyKey
+            return (
             <div
               key={exercise.id}
-              className="bg-card rounded-xl border border-border p-5 hover:shadow-md transition-shadow group"
+              className="group rounded-xl border border-white/70 bg-card/85 p-5 shadow-sm shadow-primary/10 backdrop-blur-sm transition-shadow hover:shadow-md dark:border-white/10"
             >
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2">
@@ -200,8 +202,8 @@ export function PracticeExercises() {
                   {t(exercise.durationKey)}
                 </span>
                 <span>{t("questions", { n: exercise.questions })}</span>
-                <span className={cn("text-xs px-2 py-0.5 rounded-full", getDifficultyStyle(exercise.difficultyKey))}>
-                  {diffLabel(exercise.difficultyKey)}
+                <span className={cn("text-xs px-2 py-0.5 rounded-full", getDifficultyStyle(dKey))}>
+                  {diffLabel(dKey)}
                 </span>
               </div>
 
@@ -223,7 +225,8 @@ export function PracticeExercises() {
                 </div>
               </div>
             </div>
-          ))}
+          );
+          })}
         </div>
 
         <div className="text-center mt-10">
